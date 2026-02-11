@@ -23,3 +23,7 @@ def tag_traffic_size(data: list[list])->list[list]:
 def count_requests_per_ip(data: list[list])->dict[str, int]:
     all_ips = [log[SOURCE_IP_INDEX] for log in data]
     return {ip: all_ips.count(ip) for ip in set(all_ips)}
+
+
+def map_port_to_protocol(data: list[list])->dict[int, str]:
+    return {int(log[PORT_INDEX]) :log[PROTOCOL_INDEX] for log in data}
