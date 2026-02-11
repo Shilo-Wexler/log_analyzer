@@ -69,6 +69,5 @@ def get_suspicions_per_ip(data: list[list])->dict[str, list[str]]:
 def get_highly_suspicions_ips(suspicions_dict: dict[str,list[str]])->dict[str,list[str]]:
     return {ip: suspicions for ip, suspicions in suspicions_dict.items() if len(suspicions) >2}
 
-
-
-
+def extract_hours(data: list[list])->list[int]:
+    return list(map(lambda log: int(log[TIMESTAMP_INDEX].split(" ")[1].split(":")[0]),data))
