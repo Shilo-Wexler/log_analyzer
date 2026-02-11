@@ -75,4 +75,5 @@ def extract_hours(data: list[list])->list[int]:
 def convert_bytes_to_kb(byte_sizes: list[int])->list[float]:
     return list(map(lambda byte: byte / 1024, byte_sizes))
 
-def f
+def filter_sensitive_port(data: list[list])->list[list]:
+    return list(filter(lambda log: log[PORT_INDEX] in SENSITIVE_PORTS, data))
