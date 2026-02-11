@@ -77,3 +77,5 @@ def convert_bytes_to_kb(byte_sizes: list[int])->list[float]:
 
 def filter_sensitive_port(data: list[list])->list[list]:
     return list(filter(lambda log: log[PORT_INDEX] in SENSITIVE_PORTS, data))
+def filter_night_activity(data: list[list])->list[list]:
+    return list(filter(lambda log: log[TIMESTAMP_INDEX].split(" ")[1].split(":")[0] < 6, data))
