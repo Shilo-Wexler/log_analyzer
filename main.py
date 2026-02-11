@@ -2,5 +2,6 @@ from reader import *
 from analyzer import *
 if "__main__" == __name__:
     data = (load_network_log('network_traffic.log'))
-    print(tag_traffic_size(data))
+    print(get_highly_suspicions_ips(get_suspicions_per_ip(data)))
+
 
