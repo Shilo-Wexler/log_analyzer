@@ -71,3 +71,8 @@ def get_highly_suspicions_ips(suspicions_dict: dict[str,list[str]])->dict[str,li
 
 def extract_hours(data: list[list])->list[int]:
     return list(map(lambda log: int(log[TIMESTAMP_INDEX].split(" ")[1].split(":")[0]),data))
+
+def convert_bytes_to_kb(byte_sizes: list[int])->list[float]:
+    return list(map(lambda byte: byte / 1024, byte_sizes))
+
+def f
