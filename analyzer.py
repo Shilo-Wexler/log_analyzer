@@ -37,7 +37,6 @@ def map_port_to_protocol(data: list[list])->dict[int, str]:
     return {int(log[PORT_INDEX]) :log[PROTOCOL_INDEX] for log in data}
 
 
-
 def get_sensitive_port_traffic(data: list[list])->list[list]:
     return [log for log in data if is_sensitive_port(log)]
 
@@ -67,6 +66,8 @@ def get_suspicions_per_ip(data: list[list])->dict[str, list[str]]:
     return {ip:list(suspicions) for ip, suspicions in suspicions_ips.items() if suspicions}
 
 
+def get_highly_suspicions_ips(suspicions_dict: dict[str,list[str]])->dict[str,list[str]]:
+    return {ip: suspicions for ip, suspicions in suspicions_dict.items() if len(suspicions) >2}
 
 
 
