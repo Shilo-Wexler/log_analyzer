@@ -83,3 +83,5 @@ def filter_night_activity(data: list[list])->list[list]:
 
 def get_suspicion_log(log: list)->list[str]:
     return list(filter(lambda name: suspicion_checks[name](log), suspicion_checks))
+def analyze_all_logs(data: list[list])->list[list[str]]:
+    return list(map(get_suspicion_log, data))
