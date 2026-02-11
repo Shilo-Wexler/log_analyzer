@@ -1,4 +1,4 @@
-from config import *
+from checks import *
 
 
 def is_external_source_ip(log: list[str])->bool:
@@ -81,4 +81,5 @@ def filter_sensitive_port(data: list[list])->list[list]:
 def filter_night_activity(data: list[list])->list[list]:
     return list(filter(lambda log: 0 <= int(log[TIMESTAMP_INDEX].split(" ")[1].split(":")[0]) <= 6, data))
 
-
+def get_suspicion_log(log: list)->list[str]:
+    return list(filter(lambda name: suspicion_checks[name](log), suspicion_checks))
