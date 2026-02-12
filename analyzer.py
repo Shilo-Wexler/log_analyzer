@@ -1,4 +1,5 @@
 from checks import *
+from typing import Iterator
 
 def tag_traffic_size(data: list[list])->list[list]:
     return [log + ["LARGE"] if suspicion_checks['LARGE_PACKET'](log) else log + ["NORMAL"] for log in data ]
@@ -53,5 +54,5 @@ def filter_night_activity(data: list[list])->list[list]:
 
 def get_log_suspicion(log: list)->list[str]:
     return list(filter(lambda name: suspicion_checks[name](log), suspicion_checks))
-def analyze_all_logs(data: list[list])->list[list[str]]:
-    return list(map(get_log_suspicion, data))
+def analyze_all_logs(data: Iterator[list])->Iterator[list[str]]:
+    return map(get_log_suspicion, data)
