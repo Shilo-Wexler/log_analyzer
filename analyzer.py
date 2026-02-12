@@ -56,3 +56,6 @@ def get_log_suspicion(log: list)->list[str]:
     return list(filter(lambda name: suspicion_checks[name](log), suspicion_checks))
 def analyze_all_logs(data: Iterator[list])->Iterator[list[str]]:
     return map(get_log_suspicion, data)
+
+def count_suspicious_logs(suspicions: Iterator[list[str]])->int:
+    return sum(1 for sus in suspicions if sus)
