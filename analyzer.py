@@ -1,5 +1,6 @@
-from checks import *
-from reader import *
+from checks import suspicion_checks
+from reader import load_network_log
+from config import *
 
 stats = {
     'total_logs': 0,

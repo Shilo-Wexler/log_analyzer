@@ -1,7 +1,7 @@
 from analyzer import *
 
 def generate_report(suspicious_dict: dict[str,list[str]])->str:
-    report = f"{'=' * 40} \n {'Suspicious Traffic Report'.center(40)} \n {'=' * 40} \n"
+    report = f"{'=' * 40} \n {'Suspicious Traffic Report'.center(40)} \n{'=' * 40} \n"
     report +=  '\n \n'
     report += "General Statistics: \n"
     report += f"- Lines read: {stats['total_logs']} \n"
