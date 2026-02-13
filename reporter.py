@@ -27,6 +27,12 @@ def generate_report(suspicious_dict: dict[str,list[str]])->str:
     return report
 
 
+def save_report(report: str, filepath: str) -> None:
+    with open(filepath, 'w', encoding='utf-8') as f:
+        f.write(report)
+
+
+
 
 
 
