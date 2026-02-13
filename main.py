@@ -1,9 +1,9 @@
-from reader import *
-from analyzer import *
-
+from reporter import generate_report, save_report
+from analyzer import analyze_log
+def main():
+    suspicious = analyze_log('network_traffic.log')
+    report = generate_report(suspicious)
+    print(report)
+    save_report(report,'security_report.txt')
 if __name__ == "__main__":
-    data = load_network_log("network_traffic.log")
-    detailed = get_suspicious_stream(data)
-    count = count_suspicious_logs(detailed)
-    print(list(detailed))
-    print(count)
+    main()
