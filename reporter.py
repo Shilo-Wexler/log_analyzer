@@ -9,7 +9,8 @@ def generate_report(suspicious_dict: dict[str,list[str]])->str:
     report += f"- EXTERNAL_IP: {stats['EXTERNAL_IP']} \n"
     report += f"- SENSITIVE_PORT: {stats['SENSITIVE_PORT']} \n"
     report += f"- LARGE_PACKET: {stats['LARGE_PACKET']} \n"
-    report += f"- NIGHT_ACTIVITY: {stats['NIGHT_ACTIVITY']} \n "
+    report += f"- NIGHT_ACTIVITY: {stats['NIGHT_ACTIVITY']} \n"
+    report += f"- FREQUENT_ACCESS: {stats['FREQUENT_ACCESS']}\n"
     report += '\n'
     report += "IPs with High Risk (3 or more suspicions): \n"
     high_risk = ""
