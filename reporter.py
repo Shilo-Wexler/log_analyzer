@@ -1,9 +1,10 @@
 from analyzer import stats, HIGH_RISK
 from rich.console import Console
+from typing import Any
 from rich.table import Table
 from rich import box
 
-def generate_report(suspicious_dict: dict[str,list[str]])->str:
+def generate_report(suspicious_dict: dict[str,list[str]], adv_dict: dict[str, Any])->str:
     report = f"{'=' * 40} \n {'Suspicious Traffic Report'.center(40)} \n{'=' * 40} \n"
     report +=  '\n \n'
     report += "General Statistics: \n"
@@ -14,6 +15,14 @@ def generate_report(suspicious_dict: dict[str,list[str]])->str:
     report += f"- LARGE_PACKET: {stats['LARGE_PACKET']} \n"
     report += f"- NIGHT_ACTIVITY: {stats['NIGHT_ACTIVITY']} \n"
     report += f"- FREQUENT_ACCESS: {stats['FREQUENT_ACCESS']}\n"
+    report += '\n'
+    report += f"Advanced Statistical Analysis: \n"
+    mean, (low,high) = adv_dict['confidence_interval']
+    m, b = adv_dict['linear_regression']
+    trend = "Increasing" if m > 0 else "Decreasing"
+    report += f"- Traffic Trend: {trend} (Slope: {m:.2f}) \n"
+    report += f"- Mean Packet Size: {mean:.2f} byte \n"
+    report += f"- Normal Range (95% CI): {low:.2f} to {high:.2f} byte \n"
     report += '\n'
     report += "IPs with High Risk (3 or more suspicions): \n"
     high_risk = ""

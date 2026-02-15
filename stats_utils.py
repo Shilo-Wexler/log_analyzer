@@ -5,7 +5,8 @@ def calculate_confidence_interval(data: list[float], confidence: float = 1.96)->
     variance = sum(math.pow((x - mean), 2) for x in data) /n
     std_dev = math.sqrt(variance)
     margin_of_error = confidence * (std_dev / math.sqrt(n))
-    return mean, (mean - margin_of_error, mean + margin_of_error)
+    confidence_interval = mean - margin_of_error, mean + margin_of_error
+    return mean, confidence_interval
 def linear_regression(x: list[int], y:list[float]):
     n = len(x)
     sum_x = sum(x)
