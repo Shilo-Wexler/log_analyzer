@@ -24,8 +24,8 @@ def update_stats(suspicion_list: list[str])->None:
             stats[suspicion] += 1
 
 
-def get_log_suspicion(log: list[str])->list[str]:
-    return list(filter(lambda name: suspicion_checks[name](log), suspicion_checks))
+def get_log_suspicion(log: list[str], hour: int, size: float)->list[str]:
+    return list(filter(lambda name: suspicion_checks[name](log, hour, size), suspicion_checks))
 
 def extract_hour(log: list[str])->int:
     timestamp = log[TIMESTAMP_INDEX]
@@ -42,7 +42,7 @@ def analyze_log(filepath: str)->tuple[dict[str, list[str]], dict[str, Any]]:
         ip_counter[ip] += 1
         hours.append(extract_hour(log))
         packet_size.append(extract_packet_size(log))
-        suspicions = get_log_suspicion(log)
+        suspicions = get_log_suspicion(log, extract_hour(log), extract_packet_size(log))
         update_stats(suspicions)
         suspicions_dict[ip].update(suspicions)
     check_frequent_access(ip_counter, suspicions_dict)
@@ -56,7 +56,6 @@ def convert_suspicions_to_list(suspicions_dict: dict[str, set])->dict[str, List[
 def check_frequent_access(ip_counter: Counter, suspicions_dict: dict)->None:
     for ip, count in ip_counter.items():
         if count > FREQUENT_ACCESS:
-            suspicions_dict[ip] = set()
             suspicions_dict[ip].add('FREQUENT_ACCESS')
             stats['FREQUENT_ACCESS'] += 1
 
