@@ -20,8 +20,10 @@ def generate_report(suspicious_dict: dict[str,list[str]], adv_dict: dict[str, An
     report += f"Advanced Statistical Analysis: \n"
     mean, (low,high) = adv_dict['confidence_interval']
     m, b = adv_dict['linear_regression']
+    peak_h = adv_dict.get('peak_hour', 0)
     trend = "Increasing" if m > 0 else "Decreasing"
     report += f"- Traffic Trend: {trend} (Slope: {m:.2f}) \n"
+    report += f"- Peak Traffic Hour: {peak_h:02d}:00 \n"
     report += f"- Mean Packet Size: {mean:.2f} byte \n"
     report += f"- Normal Range (95% CI): {low:.2f} to {high:.2f} byte \n"
     report += '\n'
@@ -51,10 +53,12 @@ def print_rich_report(suspicious_dict: dict[str,list[str]], adv_dict:dict[str, A
     m, b = adv_dict['linear_regression']
     trend_color = "green" if m <= 0 else "bold red"
     trend_text = "Increasing" if m > 0 else "Decreasing"
+    peak_h = adv_dict.get('peak_hour', 0)
     stats_info = (
         f"[bold blue]Mean Packet Size:[/bold blue] {mean:.2f} bytes \n"
         f"[bold blue]Normal Range (95% CI):[/bold blue] {low:.2f} to {high:.2f} bytes \n"
-        f"[bold blue]Traffic Trend:[/bold blue] [{trend_color}]{trend_text}[/{trend_color}] (Slope: {m:.4f})"
+        f"[bold blue]Traffic Trend:[/bold blue] [{trend_color}]{trend_text}[/{trend_color}] (Slope: {m:.4f})\n"
+        f"[bold blue]Peak Traffic Hour:[/bold blue] {peak_h:02d}:00  \n"
     )
     console.print(Panel(stats_info, title="[bold white]Advanced Statistical Analysis[/bold white]", border_style="blue"))
     table = Table(title= "Cyber Security Report - Suspicious IPs", box=box.DOUBLE_EDGE, header_style="bold cyan")

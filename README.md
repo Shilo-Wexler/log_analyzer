@@ -1,25 +1,58 @@
-# 🛡️ Network Traffic Log Analyzer
+# 🛡️ Network Log Analyzer & Security Insights
 
-A modular Python-based security tool designed to analyze network traffic logs, identify suspicious patterns, and generate visual security reports.
+A professional, high-performance Python engine designed to parse network traffic logs, identify security threats, and provide deep statistical insights into network behavior.
 
-## 🚀 About This Project
-This project is a major milestone in my journey as a Computer Science student at **The Open University of Israel**. After starting my Python studies in **December 2025**, this tool serves as a capstone project that demonstrates my progress in building professional-grade software using industry best practices in just two months.
+## 🚀 Key Features
 
-The analyzer follows the **Single Responsibility Principle (SRP)**, ensuring that logic, data retrieval, and presentation are completely decoupled.
+* **Modular Threat Detection:**
+    * **External IP & Sensitive Port Monitoring:** Flags unauthorized access patterns and potential intrusions.
+    * **Temporal & Volumetric Analysis:** Detects "Night Activity" and identifies "Large Packet" anomalies.
+    * **Frequent Access Detection:** Identifies potential DDoS or scanning patterns using high-frequency counters.
+* **Advanced Statistical Engine:**
+    * **95% Confidence Intervals:** Establishes a statistical baseline for "normal" packet size distribution.
+    * **Linear Regression:** Least-squares modeling of traffic trends (Slope analysis) to detect shifts in volume.
+    * **Peak Volume Identification:** Locates high-bandwidth windows based on cumulative data volume rather than just event count.
+* **Scalable Architecture:**
+    * **Single-pass Algorithms:** Optimized for large datasets by calculating metrics during stream processing ($O(n)$ complexity).
+    * **Robust File Handling:** Built-in safeguards for missing, empty, or malformed log files.
+* **Professional Reporting:** Interactive terminal dashboards using the `Rich` library alongside persistent text-based logs.
 
-## ✨ Features
-* **Security Analysis**: Detects multiple types of suspicious activity including Large Packets, Night Activity, Sensitive Port access, and External IP communication.
-* **Frequent Access Detection (Bonus)**: Implements logic to flag potential DDoS or scanning attempts (IPs with >10 requests).
-* **Memory Efficiency**: Utilizes Python **Generators** to stream large log files without overloading system memory.
-* **Rich Dashboard (Bonus)**: Provides a professional, color-coded terminal interface using the `Rich` library.
-* **Automated Reporting**: Generates both a text-based report and a visual table for the operator.
+---
 
-## 🛠️ Technical Highlights
-* **Modularity**: Split into distinct modules (`analyzer.py`, `checks.py`, `reader.py`, `reporter.py`, `main.py`).
-* **Data Structures**: Leverages dictionaries and `collections.Counter` for efficient data aggregation.
-* **Clean Code**: Follows Pythonic conventions and emphasizes code readability and maintainability.
+## 🧩 Project Architecture
 
-## ⚙️ Installation & Usage
+The system follows a decoupled, modular design to ensure high maintainability and clarity:
+
+- **`main.py`**: The orchestration layer that manages the overall analysis workflow.
+- **`config.py`**: Centralized configuration management (security thresholds, port lists, and file paths).
+- **`reader.py`**: High-performance CSV streaming generator for memory-efficient I/O.
+- **`analyzer.py`**: The core processing engine that manages the analysis lifecycle and data aggregation.
+- **`checks.py`**: A modular and extensible library of security threat detection rules.
+- **`stats_utils.py`**: The mathematical engine for Regression, CI, and Variance computations.
+- **`reporter.py`**: Multi-format report generation (Rich UI Dashboard + Persistent Text Logs).
+
+---
+
+## 🎓 Academic Integration & Mathematical Rigor
+
+This project serves as a practical implementation of core concepts from my **Statistical Inference** course at **The Open University of Israel**. 
+
+Key mathematical applications include:
+* **Anomaly Detection:** Utilizing **Normal Distribution** properties to establish a network baseline and flag statistically significant deviations in traffic.
+* **Trend Analysis:** Manual implementation of the **Least Squares Method** for linear regression, featuring safeguards against zero-variance (division by zero) scenarios.
+* **Memory Optimization:** Utilizing **Single-Pass Variance** formulas to allow processing of massive datasets without storing individual data points in RAM.
+
+---
+
+## 🛠️ Technology Stack
+
+* **Language:** Python 3.12+
+* **Libraries:** `Rich` (UI), `Collections` (Data Aggregation), `Math`.
+* **Version Control:** Professional workflow managed via **GitKraken**.
+
+---
+
+## 🚀 Quick Start
 
 1. **Install dependencies**:
    ```bash
