@@ -7,7 +7,7 @@ def calculate_confidence_interval(data: list[float], confidence: float = 1.96)->
     margin_of_error = confidence * (std_dev / math.sqrt(n))
     confidence_interval = mean - margin_of_error, mean + margin_of_error
     return mean, confidence_interval
-def linear_regression(x: list[int], y:list[float]):
+def linear_regression(x: list[int], y:list[float])->tuple[float,float]:
     n = len(x)
     sum_x = sum(x)
     sum_y = sum(y)

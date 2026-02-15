@@ -1,7 +1,7 @@
 from checks import suspicion_checks
 from reader import load_network_log
-from collections import Counter
-from typing import Any
+from collections import Counter, defaultdict
+from typing import Any, Dict, List,Set
 from stats_utils import calculate_confidence_interval, linear_regression
 from config import *
 
@@ -27,38 +27,45 @@ def update_stats(suspicion_list: list[str])->None:
 def get_log_suspicion(log: list[str])->list[str]:
     return list(filter(lambda name: suspicion_checks[name](log), suspicion_checks))
 
+def extract_hour(log: list[str])->int:
+    timestamp = log[TIMESTAMP_INDEX]
+    return int(timestamp[HOUR_START_INDEX: HOUR_END_INDEX])
+def extract_packet_size(log: list[str])->float:
+    size_str = log[SIZE_INDEX]
+    return float(size_str)
+
 
 def analyze_log(filepath: str)->tuple[dict[str, list[str]], dict[str, Any]]:
-    ip_counter = Counter()
-    suspicions_dict = {}
-    packet_size = []
-    hours = []
-    log_stream = load_network_log(filepath)
-    for log in log_stream:
+    packet_size, hours, ip_counter, suspicions_dict = [], [], Counter(), defaultdict(set)
+    for log in load_network_log(filepath):
         ip = log[SOURCE_IP_INDEX]
         ip_counter[ip] += 1
-        hour = int(log[TIMESTAMP_INDEX][HOUR_START_INDEX:HOUR_END_INDEX])
-        hours.append(hour)
-        size = float(log[SIZE_INDEX])
-        packet_size.append(size)
+        hours.append(extract_hour(log))
+        packet_size.append(extract_packet_size(log))
         suspicions = get_log_suspicion(log)
         update_stats(suspicions)
-        if suspicions:
-            if ip not in suspicions_dict:
-                suspicions_dict[ip] = []
-            for suspicion in suspicions:
-                if suspicion not in suspicions_dict[ip]:
-                    suspicions_dict[ip].append(suspicion)
+        suspicions_dict[ip].update(suspicions)
+    check_frequent_access(ip_counter, suspicions_dict)
+    adv_stats = create_adv_dict(packet_size, hours)
+    final_suspicions_dict = convert_suspicions_to_list(suspicions_dict)
+    return final_suspicions_dict, adv_stats
+
+def convert_suspicions_to_list(suspicions_dict: dict[str, set])->dict[str, List[str]]:
+    return {ip: list(risks) for ip, risks in suspicions_dict.items()}
+
+def check_frequent_access(ip_counter: Counter, suspicions_dict: dict)->None:
     for ip, count in ip_counter.items():
         if count > FREQUENT_ACCESS:
-            if ip not in suspicions_dict:
-                suspicions_dict[ip] = []
-            if 'FREQUENT_ACCESS' not in suspicions_dict[ip]:
-                suspicions_dict[ip].append('FREQUENT_ACCESS')
-            stats['FREQUENT_ACCESS'] = stats.get('FREQUENT_ACCESS', 0) + 1
+            suspicions_dict[ip] = set()
+            suspicions_dict[ip].add('FREQUENT_ACCESS')
+            stats['FREQUENT_ACCESS'] += 1
+
+
+
+def create_adv_dict(packet_size: list[float], hours: list[int])->dict[str, Any]:
     adv_stats = {
         'confidence_interval': calculate_confidence_interval(packet_size),
         'linear_regression': linear_regression(hours, packet_size),
     }
-    return suspicions_dict, adv_stats
+    return adv_stats
 
