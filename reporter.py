@@ -50,10 +50,10 @@ def print_rich_report(suspicious_dict: dict[str,list[str]], adv_dict:dict[str, A
     mean, (low, high) = adv_dict['confidence_interval']
     m, b = adv_dict['linear_regression']
     trend_color = "green" if m <= 0 else "bold red"
-    trend_text = "Increasing" if m > 0 else "Deceasing"
+    trend_text = "Increasing" if m > 0 else "Decreasing"
     stats_info = (
-        f"[bold blue]Mean Packet Size:[/bold blue] {mean:.2f} byts \n"
-        f"[bold blue]Normal Range (95% CI):[/bold blue {low:.2f} to {high:.2f} bytes \n]"
+        f"[bold blue]Mean Packet Size:[/bold blue] {mean:.2f} bytes \n"
+        f"[bold blue]Normal Range (95% CI):[/bold blue] {low:.2f} to {high:.2f} bytes \n"
         f"[bold blue]Traffic Trend:[/bold blue] [{trend_color}]{trend_text}[/{trend_color}] (Slope: {m:.4f})"
     )
     console.print(Panel(stats_info, title="[bold white]Advanced Statistical Analysis[/bold white]", border_style="blue"))

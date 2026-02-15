@@ -12,6 +12,11 @@ General Statistics:
 - NIGHT_ACTIVITY: 3779 
 - FREQUENT_ACCESS: 369
 
+Advanced Statistical Analysis: 
+- Traffic Trend: Decreasing (Slope: -48.98) 
+- Mean Packet Size: 3026.12 byte 
+- Normal Range (95% CI): 2968.05 to 3084.20 byte 
+
 IPs with High Risk (3 or more suspicions): 
 - 10.0.0.8: NIGHT_ACTIVITY,SENSITIVE_PORT,LARGE_PACKET,FREQUENT_ACCESS 
 - 10.0.0.50: NIGHT_ACTIVITY,LARGE_PACKET,SENSITIVE_PORT,FREQUENT_ACCESS 
