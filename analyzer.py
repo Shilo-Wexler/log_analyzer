@@ -1,6 +1,8 @@
 from checks import suspicion_checks
 from reader import load_network_log
 from collections import Counter
+from typing import Any
+from stats_utils import calculate_confidence_interval, linear_regression
 from config import *
 
 stats = {
@@ -26,13 +28,19 @@ def get_log_suspicion(log: list[str])->list[str]:
     return list(filter(lambda name: suspicion_checks[name](log), suspicion_checks))
 
 
-def analyze_log(filepath: str)->dict[str, list[str]]:
-    suspicions_dict = {}
-    log_stream = load_network_log(filepath)
+def analyze_log(filepath: str)->tuple[dict[str, list[str]], dict[str, Any]]:
     ip_counter = Counter()
+    suspicions_dict = {}
+    packet_size = []
+    hours = []
+    log_stream = load_network_log(filepath)
     for log in log_stream:
         ip = log[SOURCE_IP_INDEX]
         ip_counter[ip] += 1
+        hour = int(log[TIMESTAMP_INDEX][HOUR_START_INDEX:HOUR_END_INDEX])
+        hours.append(hour)
+        size = float(log[SIZE_INDEX])
+        packet_size.append(size)
         suspicions = get_log_suspicion(log)
         update_stats(suspicions)
         if suspicions:
@@ -48,5 +56,9 @@ def analyze_log(filepath: str)->dict[str, list[str]]:
             if 'FREQUENT_ACCESS' not in suspicions_dict[ip]:
                 suspicions_dict[ip].append('FREQUENT_ACCESS')
             stats['FREQUENT_ACCESS'] = stats.get('FREQUENT_ACCESS', 0) + 1
-    return suspicions_dict
+    adv_stats = {
+        'confidence_interval': calculate_confidence_interval(packet_size),
+        'linear_regression': linear_regression(hours, packet_size),
+    }
+    return suspicions_dict, adv_stats
 
