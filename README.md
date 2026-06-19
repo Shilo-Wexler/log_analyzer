@@ -1,8 +1,8 @@
-# 🛡️ Network Log Analyzer & Security Insights
+#  Network Log Analyzer & Security Insights
 
 A professional, high-performance Python engine designed to parse network traffic logs, identify security threats, and provide deep statistical insights into network behavior.
 
-## 🚀 Key Features
+##  Key Features
 
 * **Modular Threat Detection:**
     * **External IP & Sensitive Port Monitoring:** Flags unauthorized access patterns and potential intrusions.
@@ -19,7 +19,7 @@ A professional, high-performance Python engine designed to parse network traffic
 
 ---
 
-## 🧩 Project Architecture
+##  Project Architecture
 
 The system follows a decoupled, modular design to ensure high maintainability and clarity:
 
@@ -33,7 +33,7 @@ The system follows a decoupled, modular design to ensure high maintainability an
 
 ---
 
-## 🎓 Academic Integration & Mathematical Rigor
+##  Academic Integration & Mathematical Rigor
 
 This project serves as a practical implementation of core concepts from my **Statistical Inference** course at **The Open University of Israel**. 
 
@@ -44,7 +44,7 @@ Key mathematical applications include:
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 * **Language:** Python 3.12+
 * **Libraries:** `Rich` (UI), `Collections` (Data Aggregation), `Math`.
@@ -52,7 +52,7 @@ Key mathematical applications include:
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 1. **Install dependencies**:
    ```bash
